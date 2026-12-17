@@ -1,0 +1,14 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Jalan otomatis setiap hari ke-3 pada pukul 08:00 UTC (15:00 WIB)
+    - cron: '0 8 */3 * *'
+  workflow_dispatch: # Memungkinkan Anda klik tombol "Run workflow" secara manual untuk tes
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping keep-alive endpoint
+        run: curl -fsS https://it-helpdesk-app-taupe.vercel.app/keep-alive
