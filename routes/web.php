@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TicketController;
@@ -44,4 +45,14 @@ Route::middleware('auth')->group(function () {
         Route::patch('/users/{user}/reset-password', [UserManagementController::class, 'resetPassword'])->name('users.reset-password');
         Route::delete('/users/{user}', [UserManagementController::class, 'destroy'])->name('users.destroy');
     });
+});
+
+// Endpoint ringan khusus ping agar database Supabase tidak auto-pause
+Route::get('/keep-alive', function () {
+    try {
+        DB::select('SELECT 1');
+        return response()->json(['status' => 'ok', 'db' => 'active'], 200);
+    } catch (\Throwable $e) {
+        return response()->json(['status' => 'error'], 500);
+    }
 });
